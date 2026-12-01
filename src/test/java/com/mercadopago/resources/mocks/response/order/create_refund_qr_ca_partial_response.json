@@ -1,0 +1,16 @@
+{
+  "id": "ORD0000ABCD222233334444555566",
+  "status": "processed",
+  "status_detail": "accredited",
+  "transactions": {
+    "refunds": [
+      {
+        "id": "REF01J67CQQH5904WDBVZEM1234D",
+        "transaction_id": "PAY01J67CQQH5904WDBVZEM4JMEP3",
+        "amount": "50.00",
+        "status": "processing",
+        "reference_id": "12345678"
+      }
+    ]
+  }
+}

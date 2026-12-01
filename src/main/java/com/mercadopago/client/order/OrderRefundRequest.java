@@ -14,5 +14,13 @@ public class OrderRefundRequest {
 
         /** List of payment refund details within the transaction to be refunded. */
         private List<OrderRefundPaymentRequest> transactions;
+
+        /**
+         * Refund split participants through the same public refund request as transactions.
+         * An omitted list preserves bodyless total refunds; each participant may carry an
+         * optional amount for a partial split refund.
+         */
+        /** Optional split participants to refund; mutually exclusive with transactions. */
+        private List<OrderRefundSplitRequest> splits;
 }
 
