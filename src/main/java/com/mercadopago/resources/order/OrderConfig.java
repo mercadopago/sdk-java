@@ -23,4 +23,17 @@ public class OrderConfig {
     /** Point-of-sale terminal configuration for in-store payments. */
     private OrderPointConfig point;
 
+    /** QR configuration returned for QR and QR CA orders. */
+    private OrderQrConfig qr;
+
+    /** Returns the QR mode when this order has QR configuration. */
+    public String getQrMode() {
+        return qr == null ? null : qr.getMode();
+    }
+
+    /** Returns the external POS identifier when this order has QR configuration. */
+    public String getQrExternalPosId() {
+        return qr == null ? null : qr.getExternalPosId();
+    }
+
 }

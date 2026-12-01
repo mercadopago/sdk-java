@@ -23,4 +23,7 @@ public class OrderTransaction extends MPResource{
 
     /** List of chargebacks raised against payments in this order transaction. */
     private List<OrderChargeback> chargebacks;
+
+    /** Cash withdrawal transactions returned for QR CA orders. */
+    private List<OrderCashOut> cashOuts;
 }

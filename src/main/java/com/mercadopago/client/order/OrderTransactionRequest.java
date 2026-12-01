@@ -17,4 +17,7 @@ public class OrderTransactionRequest{
 
     /** List of payments associated with this transaction. */
     private List<OrderPaymentRequest> payments;
+
+    /** QR CA cash withdrawal transactions. */
+    private List<OrderCashOutRequest> cashOuts;
 }

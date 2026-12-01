@@ -66,6 +66,9 @@ public class OrderClient extends MercadoPagoClient {
   /** URL template for a specific transaction within an order. */
   private static final String URL_TRANSACTION_WITH_ID = URL_WITH_ID + "/transactions/%s";
 
+  /** URL template for Point order status simulation. */
+  private static final String URL_EVENTS = URL_WITH_ID + "/events";
+
   /**
    * Default constructor. Uses the default HTTP client provided by {@link MercadoPagoConfig}.
    */
@@ -499,6 +502,47 @@ public class OrderClient extends MercadoPagoClient {
     result.setResponse(response);
 
     return result;
+  }
+
+  /**
+   * Simulates a final status for a Point order created with test credentials.
+   *
+   * @param orderId the unique identifier of the order
+   * @param request the status simulation details
+   * @return the HTTP response (204 No Content on success)
+   * @throws MPException if a transport-level or SDK-internal error occurs
+   * @throws MPApiException if the API returns a non-successful HTTP status code
+   */
+  public MPResponse simulateStatus(String orderId, OrderEventRequest request)
+      throws MPException, MPApiException {
+    return this.simulateStatus(orderId, request, null);
+  }
+
+  /**
+   * Simulates a final status for a Point order with custom request options.
+   *
+   * @param orderId the unique identifier of the order
+   * @param request the status simulation details
+   * @param requestOptions optional request options for this call; may be {@code null}
+   * @return the HTTP response (204 No Content on success)
+   * @throws MPException if a transport-level or SDK-internal error occurs
+   * @throws MPApiException if the API returns a non-successful HTTP status code
+   * @throws IllegalArgumentException if {@code orderId} is blank or {@code null}
+   */
+  public MPResponse simulateStatus(
+      String orderId, OrderEventRequest request, MPRequestOptions requestOptions)
+      throws MPException, MPApiException {
+    LOGGER.info("Sending Point order status simulation request");
+    validateOrderID(orderId);
+
+    MPRequest mpRequest =
+        MPRequest.builder()
+            .uri(String.format(URL_EVENTS, encodePathParam(orderId)))
+            .method(HttpMethod.POST)
+            .payload(Serializer.serializeToJson(request))
+            .build();
+
+    return send(mpRequest, requestOptions);
   }
 
   /**
