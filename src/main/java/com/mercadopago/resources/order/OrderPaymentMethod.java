@@ -61,4 +61,7 @@ public class OrderPaymentMethod {
 
     /** URL to redirect the payer for completing the payment in an external flow. */
     private String redirectUrl;
+
+    /** Amount per installment. */
+    private String installmentAmount;
 }

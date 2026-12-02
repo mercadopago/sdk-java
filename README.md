@@ -34,7 +34,7 @@ already.
 <dependency>
   <groupId>com.mercadopago</groupId>
   <artifactId>sdk-java</artifactId>
-  <version>3.7.1</version>
+  <version>3.8.0</version>
 </dependency>
 ```
 

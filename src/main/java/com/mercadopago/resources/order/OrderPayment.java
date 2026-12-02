@@ -63,4 +63,19 @@ public class OrderPayment {
 
     /** List of discounts applied to this payment. */
     private List<OrderPaymentDiscount> discounts;
+
+    /** Confirmed payment amount. */
+    private String confirmedAmount;
+
+    /** Payment authorization code. */
+    private String authorizationCode;
+
+    /** Tip amount. */
+    private String tipAmount;
+
+    /** Taxes amount. */
+    private String taxesAmount;
+
+    /** Card information. */
+    private OrderCard card;
 }

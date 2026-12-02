@@ -107,4 +107,10 @@ public class Order extends MPResource {
 
     /** Type-specific response data such as QR codes for in-store payments. */
     private OrderTypeResponse typeResponse;
+
+    /** Split participant allocations. */
+    private List<OrderSplit> splits;
+
+    /** Shipment details. */
+    private OrderShipment shipment;
 }

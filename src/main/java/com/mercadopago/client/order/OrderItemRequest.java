@@ -1,5 +1,6 @@
 package com.mercadopago.client.order;
 
+import java.util.List;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -42,4 +43,10 @@ public class OrderItemRequest {
 
     /** Date of the event associated with this item, if applicable. */
     private String eventDate;
+
+    /** Unit of measurement. */
+    private String unitMeasure;
+
+    /** External category identifiers. */
+    private List<OrderExternalCategoryRequest> externalCategories;
 }

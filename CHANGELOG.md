@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.8.0] - 2026-12-02
+
+### Added
+- Support Split Payments 1:N allocations, split rules, location, and receiver-based refunds, plus Checkout Pro user-based split refunds.
+- Support Point order status simulation with HTTP 204 response metadata.
+- Complete typed QR configuration, discounts, cash-outs and additional information, taxes, item units and external categories.
+- Add Wallet Connect sub-merchant data with a numeric address door number.
+- Preserve split, shipment/address, card/cardholder, payment amount and installment details in typed order responses.
+
+### Fixed
+- Use the public sub-merchant request type consistently in the additional information builder and getter.
+- Omit unspecified pagination parameters instead of adding null values to search URLs.
+- Isolate shared HTTP mocks between order client tests.
+
 ## [3.7.1] - 2026-11-13
 
 ### Fixed

@@ -77,4 +77,7 @@ public class OrderCreateRequest extends MPResource {
 
     /** Payment-method-specific discounts for QR orders. */
     private OrderDiscountsRequest discounts;
+
+    /** Taxes for supported sites and order types. */
+    private List<OrderTaxRequest> taxes;
 }

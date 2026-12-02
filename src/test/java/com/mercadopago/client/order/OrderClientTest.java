@@ -25,11 +25,18 @@ import org.apache.http.client.methods.HttpRequestBase;
 import org.apache.http.protocol.HttpContext;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.mockito.Mockito;
 
 
 
 class OrderClientTest extends BaseClientTest {
+
+  @BeforeEach
+  void resetTransportMock() {
+    // This shared mock must not retain invocations or stubs from earlier tests.
+    Mockito.reset(HTTP_CLIENT);
+  }
 
   private static final String CREATE_ORDER_RESPONSE_FILE = "order/create_order_response.json";
   private static final String CREATE_TRANSACTION_RESPONSE_FILE =

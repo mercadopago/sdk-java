@@ -36,4 +36,10 @@ public class OrderConfig {
         return qr == null ? null : qr.getExternalPosId();
     }
 
+
+    /** Split allocation rules. */
+    private OrderSplitRules splitRules;
+
+    /** Geographic configuration. */
+    private OrderLocation location;
 }
