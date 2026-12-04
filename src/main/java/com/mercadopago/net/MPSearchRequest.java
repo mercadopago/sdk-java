@@ -69,11 +69,11 @@ public class MPSearchRequest {
     HashMap<String, Object> parameters =
         Objects.nonNull(filters) ? new HashMap<>(filters) : new HashMap<>();
 
-    if (!parameters.containsKey(limitParam)) {
+    if (!parameters.containsKey(limitParam) && Objects.nonNull(limit)) {
       parameters.put(limitParam, limit);
     }
 
-    if (!parameters.containsKey(offsetParam)) {
+    if (!parameters.containsKey(offsetParam) && Objects.nonNull(offset)) {
       parameters.put(offsetParam, offset);
     }
 

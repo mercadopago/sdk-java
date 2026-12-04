@@ -32,4 +32,13 @@ public class OrderConfigRequest {
 
     /** Point-of-Sale terminal configuration for in-person payments. */
     private OrderPointConfig point;
+
+    /** QR Code configuration with the external POS identifier and QR mode. */
+    private OrderQrConfigRequest qr;
+
+    /** Amount allocation rule for Split Payments 1:N orders. */
+    private OrderSplitRulesRequest splitRules;
+
+    /** Payer location for Split Payments 1:N orders. */
+    private OrderLocationRequest location;
 }

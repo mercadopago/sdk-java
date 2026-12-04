@@ -34,4 +34,16 @@ public class OrderReceiverAddressRequest {
 
     /** Apartment number or identifier. */
     private String apartment;
+
+    /** City. */
+    private String city;
+
+    /** State. */
+    private String state;
+
+    /** Additional address details. */
+    private String complement;
+
+    /** Country. */
+    private String country;
 }

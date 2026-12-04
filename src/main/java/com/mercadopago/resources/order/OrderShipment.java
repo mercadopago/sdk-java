@@ -1,6 +1,7 @@
 package com.mercadopago.resources.order;
 
 import lombok.Getter;
+import java.util.List;
 
 /**
  * Resource representing shipment information associated with a MercadoPago Order.
@@ -24,4 +25,22 @@ public class OrderShipment {
 
     /** Whether the buyer will pick up the order at the seller's location. */
     private Boolean pickUpOnSeller;
+
+    /** Shipping mode. */
+    private String mode;
+
+    /** Whether local pickup is available. */
+    private Boolean localPickup;
+
+    /** Shipping cost. */
+    private String cost;
+
+    /** Whether shipping is free. */
+    private Boolean freeShipping;
+
+    /** Free shipping methods. */
+    private List<OrderFreeShippingMethod> freeMethods;
+
+    /** Delivery address. */
+    private OrderReceiverAddress address;
 }

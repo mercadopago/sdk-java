@@ -71,4 +71,13 @@ public class OrderCreateRequest extends MPResource {
 
     /** Integration metadata identifying the integrator, platform, corporation, and sponsor. */
     private OrderIntegrationDataRequest integrationData;
+
+    /** Receivers and their assigned amounts for Split Payments 1:N orders. */
+    private List<OrderSplitRequest> splits;
+
+    /** Payment-method-specific discounts for QR orders. */
+    private OrderDiscountsRequest discounts;
+
+    /** Taxes for supported sites and order types. */
+    private List<OrderTaxRequest> taxes;
 }

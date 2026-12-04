@@ -22,5 +22,9 @@ public class AdditionalInfoRequest {
 
     /** Travel-related information including passenger and route details. */
     private final TravelInfo travel;
-}
 
+    /** Wallet Connect payment facilitator's sub-merchant information. */
+    @com.google.gson.annotations.SerializedName("sub_merchant")
+    private final OrderSubMerchantRequest subMerchant;
+
+}

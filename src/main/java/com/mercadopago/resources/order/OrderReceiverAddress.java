@@ -29,4 +29,19 @@ public class OrderReceiverAddress {
 
     /** Apartment or unit number within the building, if applicable. */
     private String apartment;
+
+    /** Neighborhood. */
+    private String neighborhood;
+
+    /** City. */
+    private String city;
+
+    /** State. */
+    private String state;
+
+    /** Additional address details. */
+    private String complement;
+
+    /** Country. */
+    private String country;
 }
