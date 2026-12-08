@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.0] - 2026-12-08
+
+### Added
+- Add `networkTransactionLinkId` to `PaymentGatewayReference`, so the Mastercard `network_transaction_link_id` returned in `expanded.gateway.reference` (header `X-Expand-Response-Nodes: gateway.reference`) is no longer dropped.
+- Add the `CreatePaymentWithCredentialOnFile` example covering the CIT that stores the card, the recurring MIT and the unscheduled MIT, including how to resend the network identifiers.
+
+### Fixed
+- Serialize `PaymentTransactionDataRequest` by integration type: credential-on-file requests (`storage` or `transaction_initiator` set) always send `first_transaction`, even when `false`, and no longer send `first_time_use`; legacy requests send `first_time_use` and no longer send an unrequested `first_transaction`. The public API is unchanged.
+
+### Deprecated
+- `PaymentGatewayReference.getNetworkData()`: the API does not return `network_data` inside `expanded.gateway.reference`. Use `getNetworkTransactionId()` and `getNetworkTransactionLinkId()`.
+
 ## [3.8.0] - 2026-12-02
 
 ### Added
