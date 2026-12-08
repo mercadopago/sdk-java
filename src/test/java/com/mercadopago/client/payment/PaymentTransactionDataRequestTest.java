@@ -1,0 +1,134 @@
+package com.mercadopago.client.payment;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.mercadopago.serialization.Serializer;
+import org.junit.jupiter.api.Test;
+
+class PaymentTransactionDataRequestTest {
+
+  private static JsonObject transactionDataJson(PaymentTransactionDataRequest transactionData) {
+    PaymentCreateRequest request =
+        PaymentCreateRequest.builder()
+            .pointOfInteraction(
+                PaymentPointOfInteractionRequest.builder()
+                    .type("CREDENTIAL_ON_FILE")
+                    .transactionData(transactionData)
+                    .build())
+            .build();
+    return Serializer.serializeToJson(request)
+        .getAsJsonObject("point_of_interaction")
+        .getAsJsonObject("transaction_data");
+  }
+
+  @Test
+  void merchantInitiatedChargeSendsFirstTransactionFalseWithoutFirstTimeUse() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder()
+                .firstTransaction(false)
+                .storage("stored")
+                .transactionInitiator("merchant")
+                .build());
+
+    assertTrue(json.has("first_transaction"));
+    assertFalse(json.get("first_transaction").getAsBoolean());
+    assertFalse(json.has("first_time_use"));
+    assertEquals("stored", json.get("storage").getAsString());
+    assertEquals("merchant", json.get("transaction_initiator").getAsString());
+  }
+
+  @Test
+  void customerInitiatedChargeThatStoresTheCardSendsFirstTransactionTrue() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder()
+                .firstTransaction(true)
+                .storage("store")
+                .transactionInitiator("customer")
+                .build());
+
+    assertTrue(json.get("first_transaction").getAsBoolean());
+    assertFalse(json.has("first_time_use"));
+  }
+
+  @Test
+  void transactionInitiatorAloneMarksTheRequestAsCredentialOnFile() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder().transactionInitiator("merchant").build());
+
+    assertTrue(json.has("first_transaction"));
+    assertFalse(json.get("first_transaction").getAsBoolean());
+    assertFalse(json.has("first_time_use"));
+  }
+
+  @Test
+  void storageAloneMarksTheRequestAsCredentialOnFile() {
+    JsonObject json =
+        transactionDataJson(PaymentTransactionDataRequest.builder().storage("stored").build());
+
+    assertTrue(json.has("first_transaction"));
+    assertFalse(json.has("first_time_use"));
+  }
+
+  @Test
+  void legacyRequestSendsFirstTimeUseWithoutFirstTransaction() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder()
+                .firstTimeUse(false)
+                .subscriptionId("sub_123")
+                .build());
+
+    assertTrue(json.has("first_time_use"));
+    assertFalse(json.get("first_time_use").getAsBoolean());
+    assertFalse(json.has("first_transaction"));
+    assertEquals("sub_123", json.get("subscription_id").getAsString());
+  }
+
+  @Test
+  void legacyRequestKeepsFirstTimeUseTrue() {
+    JsonObject json =
+        transactionDataJson(PaymentTransactionDataRequest.builder().firstTimeUse(true).build());
+
+    assertTrue(json.get("first_time_use").getAsBoolean());
+    assertFalse(json.has("first_transaction"));
+  }
+
+  @Test
+  void unsetFieldsAreNotSerializedAsNull() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder().transactionInitiator("merchant").build());
+
+    assertFalse(json.has("storage"));
+    assertFalse(json.has("network_data"));
+    assertFalse(json.has("reference"));
+  }
+
+  @Test
+  void nestedObjectsKeepSnakeCaseNaming() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder()
+                .storage("stored")
+                .transactionInitiator("merchant")
+                .networkData(
+                    PaymentNetworkDataRequest.builder()
+                        .transactionId("MDSNGCVWM0917")
+                        .transactionLinkId("Io20sTh_QtWjHMkJ047gmw")
+                        .build())
+                .subscriptionSequence(
+                    PaymentSubscriptionSequenceRequest.builder().number(2).total(12).build())
+                .build());
+
+    JsonObject networkData = json.getAsJsonObject("network_data");
+    assertEquals("MDSNGCVWM0917", networkData.get("transaction_id").getAsString());
+    assertEquals("Io20sTh_QtWjHMkJ047gmw", networkData.get("transaction_link_id").getAsString());
+    assertEquals(2, json.getAsJsonObject("subscription_sequence").get("number").getAsInt());
+  }
+}
