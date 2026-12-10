@@ -11,8 +11,11 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Add `networkTransactionLinkId` to `PaymentGatewayReference`, so the Mastercard `network_transaction_link_id` returned in `expanded.gateway.reference` (header `X-Expand-Response-Nodes: gateway.reference`) is no longer dropped.
 - Add the `CreatePaymentWithCredentialOnFile` example covering the CIT that stores the card, the recurring MIT and the unscheduled MIT, including how to resend the network identifiers.
 
-### Fixed
-- Serialize `PaymentTransactionDataRequest` by integration type: credential-on-file requests (`storage` or `transaction_initiator` set) always send `first_transaction`, even when `false`, and no longer send `first_time_use`; legacy requests send `first_time_use` and no longer send an unrequested `first_transaction`. The public API is unchanged.
+### Changed
+- `PaymentTransactionDataRequest.firstTimeUse` and `firstTransaction` are now `Boolean`: each one is sent only when the integrator sets it, to `true` or `false`, and is omitted when not set. Previously both were primitive and always sent, so every request carried `first_time_use: false` and `first_transaction: false` even when not informed. Add `getFirstTimeUse()` and `getFirstTransaction()`, which return `null` when not informed.
+
+### Deprecated
+- `PaymentTransactionDataRequest.isFirstTimeUse()` and `isFirstTransaction()`: kept for compatibility and return `false` when not informed. Use `getFirstTimeUse()` and `getFirstTransaction()`. The builder still accepts primitive `boolean`, so existing code compiles and runs without changes.
 
 ### Removed
 - `PaymentGatewayReference.getNetworkData()`: the API never returns `network_data` inside `expanded.gateway.reference`, so it was always `null`. Breaking at compile time only; there is no runtime change. Use `getNetworkTransactionId()` and `getNetworkTransactionLinkId()`. `point_of_interaction.transaction_data.network_data` (request and response) and `forward_data` are unchanged.

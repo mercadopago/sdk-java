@@ -2,6 +2,7 @@ package com.mercadopago.client.payment;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
@@ -25,7 +26,7 @@ class PaymentTransactionDataRequestTest {
   }
 
   @Test
-  void merchantInitiatedChargeSendsFirstTransactionFalseWithoutFirstTimeUse() {
+  void merchantInitiatedChargeSendsFirstTransactionFalseWhenInformed() {
     JsonObject json =
         transactionDataJson(
             PaymentTransactionDataRequest.builder()
@@ -56,27 +57,20 @@ class PaymentTransactionDataRequestTest {
   }
 
   @Test
-  void transactionInitiatorAloneMarksTheRequestAsCredentialOnFile() {
+  void firstTransactionIsNotInferredFromCredentialOnFileFields() {
     JsonObject json =
         transactionDataJson(
-            PaymentTransactionDataRequest.builder().transactionInitiator("merchant").build());
+            PaymentTransactionDataRequest.builder()
+                .storage("stored")
+                .transactionInitiator("merchant")
+                .build());
 
-    assertTrue(json.has("first_transaction"));
-    assertFalse(json.get("first_transaction").getAsBoolean());
+    assertFalse(json.has("first_transaction"));
     assertFalse(json.has("first_time_use"));
   }
 
   @Test
-  void storageAloneMarksTheRequestAsCredentialOnFile() {
-    JsonObject json =
-        transactionDataJson(PaymentTransactionDataRequest.builder().storage("stored").build());
-
-    assertTrue(json.has("first_transaction"));
-    assertFalse(json.has("first_time_use"));
-  }
-
-  @Test
-  void legacyRequestSendsFirstTimeUseWithoutFirstTransaction() {
+  void legacyRequestSendsFirstTimeUseFalseWhenInformed() {
     JsonObject json =
         transactionDataJson(
             PaymentTransactionDataRequest.builder()
@@ -97,6 +91,47 @@ class PaymentTransactionDataRequestTest {
 
     assertTrue(json.get("first_time_use").getAsBoolean());
     assertFalse(json.has("first_transaction"));
+  }
+
+  @Test
+  void bothFlagsAreSentWhenTheIntegratorInformsBoth() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder()
+                .firstTimeUse(false)
+                .firstTransaction(true)
+                .build());
+
+    assertFalse(json.get("first_time_use").getAsBoolean());
+    assertTrue(json.get("first_transaction").getAsBoolean());
+  }
+
+  @Test
+  void nullFlagsAreOmitted() {
+    JsonObject json =
+        transactionDataJson(
+            PaymentTransactionDataRequest.builder()
+                .firstTimeUse((Boolean) null)
+                .firstTransaction((Boolean) null)
+                .subscriptionId("sub_123")
+                .build());
+
+    assertFalse(json.has("first_time_use"));
+    assertFalse(json.has("first_transaction"));
+  }
+
+  @Test
+  void deprecatedPrimitiveGettersTreatNotInformedAsFalse() {
+    PaymentTransactionDataRequest notInformed = PaymentTransactionDataRequest.builder().build();
+    PaymentTransactionDataRequest informed =
+        PaymentTransactionDataRequest.builder().firstTimeUse(true).firstTransaction(true).build();
+
+    assertNull(notInformed.getFirstTimeUse());
+    assertNull(notInformed.getFirstTransaction());
+    assertFalse(notInformed.isFirstTimeUse());
+    assertFalse(notInformed.isFirstTransaction());
+    assertTrue(informed.isFirstTimeUse());
+    assertTrue(informed.isFirstTransaction());
   }
 
   @Test

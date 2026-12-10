@@ -1,6 +1,5 @@
 package com.mercadopago.client.payment;
 
-import com.google.gson.annotations.JsonAdapter;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -9,20 +8,19 @@ import lombok.Getter;
  * Carries subscription, recurring-payment, and credential-on-file details such as
  * sequence, billing period, and payment references.
  *
- * <p>Serialization rule: when {@code storage} or {@code transactionInitiator} is set (or
- * {@code firstTransaction} is {@code true}) the request is treated as CREDENTIAL_ON_FILE and only
- * {@code first_transaction} is sent, even when {@code false}. Otherwise the request is treated as
- * a legacy integration and only {@code first_time_use} is sent.
+ * <p>{@code firstTimeUse} and {@code firstTransaction} are sent only when the integrator sets
+ * them, either to {@code true} or to {@code false}. When left unset they are omitted from the
+ * request; the SDK never infers them from other fields.
  */
 @Getter
 @Builder
-@JsonAdapter(PaymentTransactionDataRequestAdapterFactory.class)
 public class PaymentTransactionDataRequest {
   /**
-   * Whether this is the first use of the payment credential for a subscription. Legacy field:
-   * sent only when the request is not CREDENTIAL_ON_FILE.
+   * Whether this is the first use of the payment credential for a subscription. Legacy field,
+   * replaced by {@code firstTransaction} in credential-on-file integrations. {@code null} means
+   * not informed, and the field is not sent.
    */
-  private boolean firstTimeUse;
+  private Boolean firstTimeUse;
   /** Subscription sequence tracking the current and total number of payments. */
   private PaymentSubscriptionSequenceRequest subscriptionSequence;
   /** Unique identifier of the subscription this payment belongs to. */
@@ -38,12 +36,12 @@ public class PaymentTransactionDataRequest {
   /** Card-network identifiers for this credential-on-file transaction. */
   private PaymentNetworkDataRequest networkData;
   /**
-   * Whether this is the first transaction for a CREDENTIAL_ON_FILE payment.
-   * Replaces the legacy {@code firstTimeUse} field in new integrations. Required on every
-   * CREDENTIAL_ON_FILE charge: {@code true} only on the transaction that stores the card,
-   * {@code false} on every following charge.
+   * Whether this is the first transaction for a CREDENTIAL_ON_FILE payment. Replaces the legacy
+   * {@code firstTimeUse} field in new integrations: {@code true} only on the transaction that
+   * stores the card, {@code false} on every following charge. {@code null} means not informed,
+   * and the field is not sent.
    */
-  private boolean firstTransaction;
+  private Boolean firstTransaction;
   /**
    * Storage mode for the credential in a CREDENTIAL_ON_FILE flow.
    * Accepted values: {@code "store"} (storing a new credential) or
@@ -60,4 +58,75 @@ public class PaymentTransactionDataRequest {
    * Contains the identifier of the credential being referenced.
    */
   private PaymentReferenceRequest reference;
+
+  /**
+   * Returns {@code firstTimeUse} as a primitive, treating "not informed" as {@code false}.
+   *
+   * @return {@code true} only when {@code firstTimeUse} was set to {@code true}
+   * @deprecated use {@link #getFirstTimeUse()}, which returns {@code null} when not informed.
+   */
+  @Deprecated
+  public boolean isFirstTimeUse() {
+    return Boolean.TRUE.equals(firstTimeUse);
+  }
+
+  /**
+   * Returns {@code firstTransaction} as a primitive, treating "not informed" as {@code false}.
+   *
+   * @return {@code true} only when {@code firstTransaction} was set to {@code true}
+   * @deprecated use {@link #getFirstTransaction()}, which returns {@code null} when not informed.
+   */
+  @Deprecated
+  public boolean isFirstTransaction() {
+    return Boolean.TRUE.equals(firstTransaction);
+  }
+
+  /**
+   * Builder for {@link PaymentTransactionDataRequest}. The primitive overloads keep binary
+   * compatibility with code compiled against versions where these fields were {@code boolean}.
+   */
+  public static class PaymentTransactionDataRequestBuilder {
+
+    /**
+     * Sets {@code first_time_use}. Pass {@code null} (or do not call) to omit it.
+     *
+     * @param firstTimeUse value to send, or {@code null} to omit
+     * @return this builder
+     */
+    public PaymentTransactionDataRequestBuilder firstTimeUse(Boolean firstTimeUse) {
+      this.firstTimeUse = firstTimeUse;
+      return this;
+    }
+
+    /**
+     * Sets {@code first_time_use}.
+     *
+     * @param firstTimeUse value to send
+     * @return this builder
+     */
+    public PaymentTransactionDataRequestBuilder firstTimeUse(boolean firstTimeUse) {
+      return firstTimeUse(Boolean.valueOf(firstTimeUse));
+    }
+
+    /**
+     * Sets {@code first_transaction}. Pass {@code null} (or do not call) to omit it.
+     *
+     * @param firstTransaction value to send, or {@code null} to omit
+     * @return this builder
+     */
+    public PaymentTransactionDataRequestBuilder firstTransaction(Boolean firstTransaction) {
+      this.firstTransaction = firstTransaction;
+      return this;
+    }
+
+    /**
+     * Sets {@code first_transaction}.
+     *
+     * @param firstTransaction value to send
+     * @return this builder
+     */
+    public PaymentTransactionDataRequestBuilder firstTransaction(boolean firstTransaction) {
+      return firstTransaction(Boolean.valueOf(firstTransaction));
+    }
+  }
 }
