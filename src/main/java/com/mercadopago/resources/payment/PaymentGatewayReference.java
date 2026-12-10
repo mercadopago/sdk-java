@@ -22,15 +22,4 @@ public class PaymentGatewayReference {
    * Resend it as {@code network_data.transaction_link_id}.
    */
   private String networkTransactionLinkId;
-
-  /**
-   * Card-network transaction and link identifiers.
-   *
-   * @deprecated The API does not return {@code network_data} inside
-   *     {@code expanded.gateway.reference}; this getter always returns {@code null} for real
-   *     responses. Use {@link #getNetworkTransactionId()} and
-   *     {@link #getNetworkTransactionLinkId()} instead. Kept for binary compatibility with 3.8.0.
-   */
-  @Deprecated
-  private PaymentNetworkData networkData;
 }

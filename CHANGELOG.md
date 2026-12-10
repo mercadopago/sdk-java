@@ -14,8 +14,8 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 - Serialize `PaymentTransactionDataRequest` by integration type: credential-on-file requests (`storage` or `transaction_initiator` set) always send `first_transaction`, even when `false`, and no longer send `first_time_use`; legacy requests send `first_time_use` and no longer send an unrequested `first_transaction`. The public API is unchanged.
 
-### Deprecated
-- `PaymentGatewayReference.getNetworkData()`: the API does not return `network_data` inside `expanded.gateway.reference`. Use `getNetworkTransactionId()` and `getNetworkTransactionLinkId()`.
+### Removed
+- `PaymentGatewayReference.getNetworkData()`: the API never returns `network_data` inside `expanded.gateway.reference`, so it was always `null`. Breaking at compile time only; there is no runtime change. Use `getNetworkTransactionId()` and `getNetworkTransactionLinkId()`. `point_of_interaction.transaction_data.network_data` (request and response) and `forward_data` are unchanged.
 
 ## [3.8.0] - 2026-12-02
 
