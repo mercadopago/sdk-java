@@ -5,8 +5,8 @@ import lombok.Getter;
 
 /**
  * Request object with the state or province of the payment, used by sellers that must report it
- * for tax purposes. Optional; when sent, the API requires {@code stateId} and {@code source} and
- * validates both.
+ * for tax purposes. Optional; when sent, {@code stateId} is required and the API validates the
+ * values.
  */
 @Getter
 @Builder
