@@ -23,5 +23,9 @@ public class PaymentPointOfInteractionRequest {
   /** Transaction data associated with the point of interaction. */
   private final PaymentTransactionDataRequest transactionData;
 
-
+  /**
+   * Optional state or province of the payment, for sellers that must report it for tax purposes.
+   * Not sent when {@code null}.
+   */
+  private final PaymentLocationRequest location;
 }

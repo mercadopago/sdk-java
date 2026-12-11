@@ -25,6 +25,7 @@ Before production use, persist the idempotency key and handle typed exceptions. 
 | Create a hosted checkout | Preferences API | [`apis/preference/`](apis/preference/) |
 | Create a subscription plan | Preapproval Plan API | [`apis/preapprovalplan/`](apis/preapprovalplan/) |
 | Create a payment | Payments API | [`apis/payment/`](apis/payment/) |
+| Charge a stored card (credential on file: CIT, recurring and unscheduled MIT) | Payments API | [`CreatePaymentWithCredentialOnFile.java`](apis/payment/CreatePaymentWithCredentialOnFile.java) |
 | Search chargebacks | Chargebacks API | [`apis/chargeback/`](apis/chargeback/) |
 | Refund a disbursement | Advanced Payments API | [`apis/disbursementrefund/`](apis/disbursementrefund/) |
 

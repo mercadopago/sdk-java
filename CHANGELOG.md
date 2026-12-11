@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 This project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.0] - 2026-12-08
+
+### Added
+- Add `networkTransactionLinkId` to `PaymentGatewayReference`, so the Mastercard `network_transaction_link_id` returned in `expanded.gateway.reference` (header `X-Expand-Response-Nodes: gateway.reference`) is no longer dropped.
+- Add the `CreatePaymentWithCredentialOnFile` example covering the CIT that stores the card, the recurring MIT and the unscheduled MIT, including how to resend the network identifiers.
+- Add optional `location` (`stateId`, `source`) to `PaymentPointOfInteractionRequest` and `PaymentPointOfInteraction` (`PaymentLocationRequest` / `PaymentLocation`), for sellers that must report the state or province of a credential-on-file payment for tax purposes. Not sent when unset.
+
+### Changed
+- `PaymentTransactionDataRequest.firstTimeUse` and `firstTransaction` are now `Boolean`: each one is sent only when the integrator sets it, to `true` or `false`, and is omitted when not set. Previously both were primitive and always sent, so every request carried `first_time_use: false` and `first_transaction: false` even when not informed. Add `getFirstTimeUse()` and `getFirstTransaction()`, which return `null` when not informed.
+
+### Deprecated
+- `PaymentTransactionDataRequest.isFirstTimeUse()` and `isFirstTransaction()`: kept for compatibility and return `false` when not informed. Use `getFirstTimeUse()` and `getFirstTransaction()`. The builder still accepts primitive `boolean`, so existing code compiles and runs without changes.
+
+### Removed
+- `PaymentGatewayReference.getNetworkData()`: the API never returns `network_data` inside `expanded.gateway.reference`, so it was always `null`. Breaking at compile time only; there is no runtime change. Use `getNetworkTransactionId()` and `getNetworkTransactionLinkId()`. `point_of_interaction.transaction_data.network_data` (request and response) and `forward_data` are unchanged.
+
 ## [3.8.0] - 2026-12-02
 
 ### Added

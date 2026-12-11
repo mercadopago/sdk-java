@@ -4,12 +4,22 @@ import lombok.Getter;
 
 /**
  * Network references returned by an expanded payment gateway response.
+ *
+ * <p>Returned under {@code expanded.gateway.reference} when the create request sends the
+ * header {@code X-Expand-Response-Nodes: gateway.reference}. The identifiers come back flat and
+ * must be resent in {@code point_of_interaction.transaction_data.network_data} on the following
+ * credential-on-file charges.
  */
 @Getter
 public class PaymentGatewayReference {
-  /** Card-network transaction identifier. */
+  /**
+   * Card-network transaction identifier. Resend it as {@code network_data.transaction_id}.
+   */
   private String networkTransactionId;
 
-  /** Card-network transaction and link identifiers. */
-  private PaymentNetworkData networkData;
+  /**
+   * Card-network transaction link identifier (Mastercard only; absent for other networks).
+   * Resend it as {@code network_data.transaction_link_id}.
+   */
+  private String networkTransactionLinkId;
 }
