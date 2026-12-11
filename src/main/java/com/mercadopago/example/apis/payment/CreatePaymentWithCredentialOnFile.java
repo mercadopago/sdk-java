@@ -94,6 +94,8 @@ public class CreatePaymentWithCredentialOnFile {
                 .type("CREDENTIAL_ON_FILE")
                 .subType("recurring")
                 .transactionData(transactionData)
+                // Optional: sellers that must report the state or province for tax purposes can add
+                // .location(PaymentLocationRequest.builder().stateId("AR-B").source("collector").build())
                 .build();
 
         return new PaymentClient().create(

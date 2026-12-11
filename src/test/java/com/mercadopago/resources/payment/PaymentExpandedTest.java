@@ -58,4 +58,25 @@ class PaymentExpandedTest {
     assertEquals("586061234567890", reference.getNetworkTransactionId());
     assertNull(reference.getNetworkTransactionLinkId());
   }
+
+  @Test
+  void pointOfInteractionDeserializesLocation() throws MPJsonParseException {
+    Payment payment =
+        Serializer.deserializeFromJson(
+            Payment.class,
+            "{\"point_of_interaction\":{\"type\":\"CREDENTIAL_ON_FILE\",\"location\":{\"state_id\":\"AR-B\",\"source\":\"payer\"}}}");
+
+    PaymentLocation location = payment.getPointOfInteraction().getLocation();
+    assertEquals("AR-B", location.getStateId());
+    assertEquals("payer", location.getSource());
+  }
+
+  @Test
+  void pointOfInteractionWithoutLocation() throws MPJsonParseException {
+    Payment payment =
+        Serializer.deserializeFromJson(
+            Payment.class, "{\"point_of_interaction\":{\"type\":\"CREDENTIAL_ON_FILE\"}}");
+
+    assertNull(payment.getPointOfInteraction().getLocation());
+  }
 }

@@ -10,6 +10,7 @@ and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 - Add `networkTransactionLinkId` to `PaymentGatewayReference`, so the Mastercard `network_transaction_link_id` returned in `expanded.gateway.reference` (header `X-Expand-Response-Nodes: gateway.reference`) is no longer dropped.
 - Add the `CreatePaymentWithCredentialOnFile` example covering the CIT that stores the card, the recurring MIT and the unscheduled MIT, including how to resend the network identifiers.
+- Add optional `location` (`stateId`, `source`) to `PaymentPointOfInteractionRequest` and `PaymentPointOfInteraction` (`PaymentLocationRequest` / `PaymentLocation`), for sellers that must report the state or province of a credential-on-file payment for tax purposes. Not sent when unset.
 
 ### Changed
 - `PaymentTransactionDataRequest.firstTimeUse` and `firstTransaction` are now `Boolean`: each one is sent only when the integrator sets it, to `true` or `false`, and is omitted when not set. Previously both were primitive and always sent, so every request carried `first_time_use: false` and `first_transaction: false` even when not informed. Add `getFirstTimeUse()` and `getFirstTransaction()`, which return `null` when not informed.

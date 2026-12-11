@@ -166,4 +166,37 @@ class PaymentTransactionDataRequestTest {
     assertEquals("Io20sTh_QtWjHMkJ047gmw", networkData.get("transaction_link_id").getAsString());
     assertEquals(2, json.getAsJsonObject("subscription_sequence").get("number").getAsInt());
   }
+
+  @Test
+  void locationIsSentWhenInformed() {
+    PaymentCreateRequest request =
+        PaymentCreateRequest.builder()
+            .pointOfInteraction(
+                PaymentPointOfInteractionRequest.builder()
+                    .type("CREDENTIAL_ON_FILE")
+                    .subType("unscheduled")
+                    .location(
+                        PaymentLocationRequest.builder().stateId("MX-DIF").source("collector").build())
+                    .build())
+            .build();
+
+    JsonObject location =
+        Serializer.serializeToJson(request)
+            .getAsJsonObject("point_of_interaction")
+            .getAsJsonObject("location");
+    assertEquals("MX-DIF", location.get("state_id").getAsString());
+    assertEquals("collector", location.get("source").getAsString());
+  }
+
+  @Test
+  void locationIsOmittedWhenNotInformed() {
+    PaymentCreateRequest request =
+        PaymentCreateRequest.builder()
+            .pointOfInteraction(
+                PaymentPointOfInteractionRequest.builder().type("CREDENTIAL_ON_FILE").build())
+            .build();
+
+    assertFalse(
+        Serializer.serializeToJson(request).getAsJsonObject("point_of_interaction").has("location"));
+  }
 }

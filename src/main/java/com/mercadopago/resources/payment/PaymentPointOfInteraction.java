@@ -28,4 +28,6 @@ public class PaymentPointOfInteraction {
   /** Transaction-level data from the interaction channel (e.g. QR code, ticket URL). */
   private PaymentTransactionData transactionData;
 
+  /** State or province stored for the payment, when informed. */
+  private PaymentLocation location;
 }
